@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dineros</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dineros">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0f766e">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Dineros</h1>
+  <button id="btn-reload" class="icon" aria-label="Recargar datos">↻</button>
+</header>
+<div id="status" class="status" hidden></div>
+
+<main>
+  <section id="view-graf" class="view">
+    <div class="kpis" id="kpis"></div>
+    <div class="card"><div class="card-head"><h2>Total de dinero</h2><div class="chips" id="chips-range"></div></div><div class="chart"><canvas id="c-total"></canvas></div></div>
+    <div class="card"><h2>Total por mes, comparando años</h2><div class="chart"><canvas id="c-total-year"></canvas></div></div>
+    <div class="card"><h2>Desglose por cuenta (últimos 12 meses)</h2><div class="chart tall"><canvas id="c-accounts"></canvas></div></div>
+    <div class="card"><div class="card-head"><h2>Nómina</h2><div class="chips" id="chips-nom"></div></div><div class="chart"><canvas id="c-nom"></canvas></div></div>
+    <div class="card"><h2>Total cobrado por año</h2><div class="chart short"><canvas id="c-nom-year"></canvas></div></div>
+  </section>
+
+  <section id="view-mes" class="view" hidden><div class="card" id="form-dineros"></div></section>
+  <section id="view-nom" class="view" hidden><div class="card" id="form-nomina"></div></section>
+
+  <section id="view-set" class="view" hidden>
+    <div class="card" id="settings"></div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-view="graf" class="on"><span>📊</span>Gráficos</button>
+  <button data-view="mes"><span>➕</span>Mes</button>
+  <button data-view="nom"><span>💶</span>Nómina</button>
+  <button data-view="set"><span>⚙️</span>Ajustes</button>
+</nav>
+<div id="toast" class="toast" hidden></div>
+
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="engine.js"></script>
+<script src="dropbox.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
